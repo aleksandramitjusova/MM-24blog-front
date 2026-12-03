@@ -4,18 +4,28 @@ const page = ref(1)
 const { data, error, status, refresh } = await useFetch<{ data: Post[]; current_page: number; last_page: number }>('/api/posts', { query: { page } })
 </script>
 <template>
-  <section>
+  <section class="blog-page">
     <h1>Blog posts</h1>
-    <p v-if="status === 'pending'">Loading...</p>
-    <p v-else-if="error">Blog API is unavailable. Start the Laravel blog on port 8000. <button @click="refresh()">Retry</button></p>
+    <p v-if="status === 'pending'" role="status">Loading...</p>
+    <div v-else-if="error" role="alert">
+      Blog API is unavailable. Start the Laravel blog on port 8000.
+      <Button label="Retry" @click="refresh()" />
+    </div>
     <template v-else>
-      <article v-for="post in data?.data" :key="post.id">
-        <h2>{{ post.title }}</h2><p>{{ post.snippet }}</p><small>{{ post.author }}</small>
-      </article>
+      <div class="post-grid">
+        <Card v-for="post in data?.data" :key="post.id"><template #title>{{ post.title }}</template><template #subtitle>{{ post.author }}</template><template #content>{{ post.snippet }}</template></Card>
+      </div>
       <p v-if="!data?.data?.length">No posts yet.</p>
-      <button :disabled="page <= 1" @click="page--">Previous</button>
-      <span> Page {{ page }} </span>
-      <button :disabled="!data || page >= data.last_page" @click="page++">Next</button>
+      <div class="paging">
+        <Button label="Previous" :disabled="page <= 1" @click="page--" /><span>Page {{ page }}</span><Button label="Next" :disabled="!data || page >= data.last_page" @click="page++" />
+      </div>
     </template>
   </section>
 </template>
+<style scoped>
+.blog-page { padding: 1rem 0; }
+h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+h2 { font-weight: 600; }
+.post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.paging { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; }
+</style>

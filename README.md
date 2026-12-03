@@ -1,8 +1,8 @@
 # MM-24blog-front – primevue
 
-PrimeVue pakub palju valmis komponente. Menüü on tehtud Menubar komponendiga ja kujundus kasutab Aura teemat.
+Nuxti blogi frontend. Menüüs on Home, About ja Contact. Iga raamistik on eraldi harus. PrimeVue ja Aura teema registreeritakse failis app/plugins/framework.ts.
 
-## Paigaldamine ja käivitamine
+## Käivitamine (Node.js 24 LTS)
 
 ```bash
 git switch primevue
@@ -10,10 +10,13 @@ npm install
 npm run dev
 ```
 
-Ava http://localhost:3000. Menüüs on Home, About ja Contact. Avalehel postituste kuvamiseks käivita Laravel blogi pordil 8000.
+Ava http://localhost:3000. Blogi postituste jaoks käivita eraldi Laravel blogi pordil 8000. API aadressi saab muuta NUXT_PUBLIC_API_BASE muutujaga.
 
-Raamistiku ametlik Nuxti moodul registreerib vajaliku Vue plugina automaatselt. app/plugins/framework.ts annab rakendusele raamistiku nime ega dubleeri registreerimist.
+```bash
+npm run typecheck
+npm run build
+```
 
-Dokumentatsioon: https://primevue.dev/nuxt
+GitHub Actions kontrollib paigaldamist ja buildi Linuxis. Kui Windows blokeerib Rolldowni native-faili, ei ole vaja turvakaitset välja lülitada.
 
-Sõltuvuste paigaldamist ja buildi pole veel kohalikult testitud.
+Dokumentatsioon: https://primevue.dev/configuration/
