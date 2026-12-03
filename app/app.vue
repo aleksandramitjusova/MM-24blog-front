@@ -1,4 +1,9 @@
+<script setup lang="ts">
+const items = useBlogNavigation()
+</script>
 <template>
-  <nav><NuxtLink to="/">Home</NuxtLink> | <NuxtLink to="/about">About</NuxtLink> | <NuxtLink to="/contact">Contact</NuxtLink></nav>
-  <NuxtPage />
+  <UApp>
+    <UHeader title="Blog"><UNavigationMenu :items="items" /><template #body><UNavigationMenu :items="items" orientation="vertical" /></template></UHeader>
+    <UContainer><NuxtPage /></UContainer>
+  </UApp>
 </template>
