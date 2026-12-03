@@ -1,0 +1,5 @@
+export const useBlogNavigation = () => [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' }
+]
