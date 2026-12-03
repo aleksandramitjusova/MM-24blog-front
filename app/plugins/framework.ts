@@ -1,5 +1,6 @@
-// The official Nuxt module installs the framework's Vue plugin automatically.
-// Do not install it a second time here.
-export default defineNuxtPlugin(() => ({
-  provide: { uiFramework: 'nuxt-ui' }
-}))
+// @nuxt/ui registers its Vue plugin through nuxt.config.ts.
+// Use the framework's own color-mode composable in the application.
+export default defineNuxtPlugin(() => {
+  const colorMode = useColorMode()
+  return { provide: { blogColorMode: colorMode } }
+})

@@ -1,8 +1,8 @@
 # MM-24blog-front – nuxt-ui
 
-Nuxt UI sobib hästi Nuxtiga ja kasutab Tailwindi. Menüü on tehtud UNavigationMenu abil.
+Nuxti blogi frontend. Menüüs on Home, About ja Contact. Iga raamistik on eraldi harus. Nuxt UI kasutab ametlikku Nuxti moodulit, mis registreerib Vue plugina automaatselt.
 
-## Paigaldamine ja käivitamine
+## Käivitamine (Node.js 24 LTS)
 
 ```bash
 git switch nuxt-ui
@@ -10,10 +10,13 @@ npm install
 npm run dev
 ```
 
-Ava http://localhost:3000. Menüüs on Home, About ja Contact. Avalehel postituste kuvamiseks käivita Laravel blogi pordil 8000.
+Ava http://localhost:3000. Blogi postituste jaoks käivita eraldi Laravel blogi pordil 8000. API aadressi saab muuta NUXT_PUBLIC_API_BASE muutujaga.
 
-Raamistiku ametlik Nuxti moodul registreerib vajaliku Vue plugina automaatselt. app/plugins/framework.ts annab rakendusele raamistiku nime ega dubleeri registreerimist.
+```bash
+npm run typecheck
+npm run build
+```
+
+GitHub Actions kontrollib paigaldamist ja buildi Linuxis. Kui Windows blokeerib Rolldowni native-faili, ei ole vaja turvakaitset välja lülitada.
 
 Dokumentatsioon: https://ui.nuxt.com/docs/getting-started/installation/nuxt
-
-Sõltuvuste paigaldamist ja buildi pole veel kohalikult testitud.
