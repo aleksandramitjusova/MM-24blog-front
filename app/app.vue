@@ -1,4 +1,9 @@
+<script setup lang="ts">
+const items = useBlogNavigation()
+</script>
 <template>
-  <nav><NuxtLink to="/">Home</NuxtLink> | <NuxtLink to="/about">About</NuxtLink> | <NuxtLink to="/contact">Contact</NuxtLink></nav>
-  <NuxtPage />
+  <VApp>
+    <VAppBar><VAppBarTitle>Blog</VAppBarTitle><VBtn v-for="item in items" :key="item.to" :to="item.to" variant="text">{{ item.label }}</VBtn></VAppBar>
+    <VMain><VContainer><NuxtPage /></VContainer></VMain>
+  </VApp>
 </template>

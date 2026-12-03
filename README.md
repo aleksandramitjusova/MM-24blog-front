@@ -1,22 +1,19 @@
-# MM-24blog-front
+# MM-24blog-front – vuetify
 
-Nuxti õppeprojekt õpetaja [mm24blog-front](https://github.com/Kasparsu/mm24blog-front) eeskujul. Avaleht kasutab eraldi Laravel blogi API-t. About ja Contact on lisatud menüü katsetamiseks.
+Vuetify kasutab Material Designi. Menüü on tehtud VAppBar ja VBtn komponentidega.
 
-## Käivitamine
+## Paigaldamine ja käivitamine
 
 ```bash
+git switch vuetify
 npm install
 npm run dev
 ```
 
-Ava http://localhost:3000. Käivita Laravel blogi eraldi terminalis pordil 8000. Vajadusel määra `NUXT_PUBLIC_API_BASE` keskkonnamuutujaga API aadress. Kui API ei tööta, näitab avaleht veateadet.
+Ava http://localhost:3000. Menüüs on Home, About ja Contact. Avalehel postituste kuvamiseks käivita Laravel blogi pordil 8000.
 
-## Harud
+Raamistiku ametlik Nuxti moodul registreerib vajaliku Vue plugina automaatselt. app/plugins/framework.ts annab rakendusele raamistiku nime ega dubleeri registreerimist.
 
-- nuxt-ui: Tailwind CSS ja Nuxt UI.
-- vuetify: Material Design.
-- primevue: Aura teema.
+Dokumentatsioon: https://nuxt.vuetifyjs.com/guide/
 
-Iga haru kasutab ainult ühte komponendiraamistikku. Vaheta haru, käivita npm install ja npm run dev.
-
-Sõltuvused tuleb paigaldada kohalikus keskkonnas; lukufaili ega käivitustesti pole veel tehtud.
+Sõltuvuste paigaldamist ja buildi pole veel kohalikult testitud.
