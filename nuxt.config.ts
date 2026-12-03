@@ -1,6 +1,6 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  modules: ['vuetify-nuxt-module'],
-  
+  css: ['vuetify/styles'],
+  build: { transpile: ['vuetify'] },
   runtimeConfig: { public: { apiBase: 'http://localhost:8000' } }
 })
